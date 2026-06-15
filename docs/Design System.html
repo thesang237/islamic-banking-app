@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crescent One — Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant:ital,wght@0,400;0,600;0,700;1,500&family=Amiri&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F9F8F5;--bg2:#F2F0EA;--ink:#142420;--ink2:#43544E;--ink3:#7C8B85;
+  --teal:#178E78;--teal-d:#0E5A4F;--teal-l:#D7F3EC;
+  --gold:#E4C879;--gold-d:#BF9636;
+  --line:rgba(20,36,32,.1);
+  --r:14px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ── Nav ── */
+nav{position:sticky;top:0;z-index:100;height:54px;display:flex;align-items:center;gap:32px;padding:0 40px;background:rgba(249,248,245,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-logo{font-weight:800;font-size:15px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.nav-c{color:var(--gold-d)}
+.nav-items{display:flex;gap:2px;list-style:none}
+.nav-items a{padding:5px 11px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--ink3);text-decoration:none;transition:all .15s}
+.nav-items a:hover{color:var(--ink);background:rgba(20,36,32,.06)}
+.nav-sep{flex:1}
+.nav-ext{display:flex;gap:8px}
+.nav-ext a{padding:6px 14px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;transition:all .15s}
+.nav-ext .primary{background:var(--teal);color:#fff}
+.nav-ext .ghost{background:rgba(20,36,32,.07);color:var(--ink)}
+
+/* ── Hero header ── */
+header{background:linear-gradient(150deg,#0E5A4F,#0A463E 55%,#06302B);color:#fff;padding:64px 40px 56px;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='.5' opacity='.5'%3E%3Crect x='8' y='8' width='32' height='32'/%3E%3Crect x='8' y='8' width='32' height='32' transform='rotate(45 24 24)'/%3E%3Ccircle cx='24' cy='24' r='3'/%3E%3C/g%3E%3C/svg%3E");opacity:.07}
+.hdr-inner{max-width:1120px;margin:0 auto;position:relative;z-index:1}
+.hdr-tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(228,200,121,.8);margin-bottom:14px;display:block}
+.hdr-hl{font-family:'Cormorant',serif;font-size:72px;font-weight:600;line-height:.95;letter-spacing:-.01em;margin-bottom:18px}
+.hdr-sub{font-size:17px;color:rgba(255,255,255,.65);max-width:560px;line-height:1.6;margin-bottom:32px}
+.hdr-links{display:flex;gap:10px;flex-wrap:wrap}
+.hdr-btn{display:inline-flex;align-items:center;gap:7px;padding:11px 20px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;transition:all .15s}
+.hdr-btn.prim{background:#fff;color:var(--teal-d)}
+.hdr-btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.hdr-btn:hover{transform:translateY(-1px)}
+
+/* ── Layout ── */
+.section{padding:80px 40px;max-width:1120px;margin:0 auto}
+.sec-sep{height:1px;background:var(--line);margin:0 40px}
+.sec-tag{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:10px}
+.sec-hl{font-family:'Cormorant',serif;font-size:48px;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin-bottom:8px}
+.sec-sub{font-size:15px;color:var(--ink2);line-height:1.6;max-width:520px;margin-bottom:40px}
+
+/* ── Colors ── */
+.token-groups{display:flex;flex-direction:column;gap:36px}
+.token-group h3{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:16px}
+.swatch-row{display:flex;gap:10px;flex-wrap:wrap}
+.sw{display:flex;flex-direction:column;gap:6px}
+.sw-chip{height:56px;border-radius:10px;display:flex;align-items:flex-end;padding:6px 8px}
+.sw-hex{font-size:9px;font-family:'JetBrains Mono',monospace;font-weight:500;color:rgba(0,0,0,.55)}
+.sw-hex.light{color:rgba(255,255,255,.7)}
+.sw-name{font-size:10.5px;font-weight:700;color:var(--ink3)}
+.sw-var{font-size:9.5px;font-family:'JetBrains Mono',monospace;color:var(--ink3)}
+
+/* ── Typography ── */
+.type-blocks{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.type-block{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:8px}
+.type-block-meta{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.type-scale{display:flex;flex-direction:column;gap:10px;margin-top:32px}
+.ts-row{display:flex;align-items:baseline;gap:20px}
+.ts-label{font-size:10.5px;font-weight:700;color:var(--ink3);width:80px;flex-shrink:0;font-family:'JetBrains Mono',monospace}
+.ts-sample{color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+
+/* ── Components ── */
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.comp-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:18px}
+.comp-card h4{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:2px}
+.comp-demo{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* mini component reproductions */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border-radius:11px;font-family:inherit;font-size:14px;font-weight:700;cursor:default;border:none}
+.btn-prim{background:var(--teal);color:#fff}
+.btn-gold{background:linear-gradient(180deg,#E4C879,#D6B45A);color:#3A2D08}
+.btn-ghost{background:var(--bg2);color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:99px;font-size:12.5px;font-weight:600;background:var(--bg2);color:var(--ink2);border:none}
+.chip.active{background:var(--teal);color:#fff}
+.tag-halal{display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--teal-l);color:var(--teal-d)}
+.tag-gold-sm{display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:rgba(228,200,121,.18);color:var(--gold-d)}
+.prog-bar{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#2BB89D,#178E78)}
+.toggle-wrap{width:44px;height:26px;border-radius:99px;padding:3px;cursor:default;transition:background .2s}
+.toggle-thumb{width:20px;height:20px;border-radius:99px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+
+/* ── FX Cookbook ── */
+.fx-entries{display:flex;flex-direction:column;gap:2px}
+.fx-entry{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.fx-entry summary{display:flex;align-items:center;gap:16px;padding:20px 24px;cursor:pointer;user-select:none;list-style:none}
+.fx-entry summary::-webkit-details-marker{display:none}
+.fx-entry[open] summary{border-bottom:1px solid var(--line)}
+.fx-entry-n{font-size:16px;font-weight:700;flex:1}
+.fx-entry-tag{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:6px}
+.fx-tag-css{background:#EBF5FF;color:#2563EB}
+.fx-tag-canvas{background:#FEF3C7;color:#92400E}
+.fx-tag-dom{background:#F0FDF4;color:#166534}
+.fx-chevron{width:20px;height:20px;color:var(--ink3);transition:transform .2s}
+.fx-entry[open] .fx-chevron{transform:rotate(180deg)}
+.fx-body{padding:24px;display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:start}
+.fx-demo-box{height:160px;background:linear-gradient(150deg,#0E5A4F,#06302B);border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.fx-info h4{font-size:13px;font-weight:700;color:var(--ink3);margin-bottom:6px;margin-top:16px}
+.fx-info h4:first-child{margin-top:0}
+.fx-info p{font-size:14px;color:var(--ink2);line-height:1.6;margin-bottom:6px}
+.fx-info code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--bg2);padding:2px 6px;border-radius:4px;color:var(--teal-d)}
+pre{background:var(--bg2);border-radius:8px;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink);overflow-x:auto;line-height:1.6;margin-top:8px}
+
+/* FX live demos */
+.d-shim{font-family:'Cormorant',serif;font-size:32px;font-weight:600;background:linear-gradient(110deg,#fff 35%,#E4C879 50%,#fff 65%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:dshim 3s linear infinite}
+@keyframes dshim{from{background-position:130% 0}to{background-position:-130% 0}}
+
+.d-glow{background:linear-gradient(150deg,#178E78,#0E5A4F);color:#fff;border-radius:11px;padding:11px 20px;font-weight:700;font-size:14px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;animation:dglow 2.5s ease-in-out infinite}
+@keyframes dglow{0%,100%{box-shadow:0 6px 18px rgba(23,142,120,.5)}50%{box-shadow:0 6px 28px rgba(228,200,121,.55),0 0 0 4px rgba(228,200,121,.12)}}
+
+.d-tilt{width:110px;height:64px;border-radius:11px;background:linear-gradient(145deg,#0E5A4F,#06302B);animation:dtilt 6s ease-in-out infinite;overflow:hidden;position:relative}
+@keyframes dtilt{0%,100%{transform:perspective(400px) rotateX(0) rotateY(-8deg)}50%{transform:perspective(400px) rotateX(5deg) rotateY(8deg)}}
+.d-tilt::after{content:'';position:absolute;inset:0;background:radial-gradient(120px 60px at 25% 30%,rgba(255,255,255,.25),transparent 60%);animation:dtiltg 6s ease-in-out infinite}
+@keyframes dtiltg{0%,100%{background-position:20% 25%}50%{background-position:80% 65%}}
+
+.d-rip{width:72px;height:40px;border-radius:9px;background:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;position:relative;overflow:hidden}
+.d-rip::after{content:'';position:absolute;border-radius:99px;background:rgba(255,255,255,.3);width:100px;height:100px;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:translate(-50%,-50%) scale(0);opacity:.5}100%{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
+
+.d-cu{font-family:'Cormorant',serif;font-size:36px;font-weight:600;color:#E4C879}
+.d-dust{width:100%;height:100%}
+
+/* FX config block */
+.fx-config{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;margin-top:24px}
+.fx-config h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:16px}
+.fx-var-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fx-var{background:var(--bg2);border-radius:9px;padding:14px}
+.fx-var-name{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--teal-d);margin-bottom:4px}
+.fx-var-desc{font-size:13px;color:var(--ink2);line-height:1.4}
+
+/* Footer */
+footer{background:var(--bg2);border-top:1px solid var(--line);padding:48px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:gap;gap:20px}
+.foot-l{font-size:14px;color:var(--ink3)}
+.foot-links{display:flex;gap:8px}
+.foot-link{padding:8px 16px;border-radius:9px;font-size:13px;font-weight:700;text-decoration:none;color:var(--ink2);background:rgba(20,36,32,.07);transition:all .15s}
+.foot-link:hover{background:rgba(20,36,32,.12)}
+
+@media(max-width:768px){
+  nav{padding:0 18px;gap:16px}.nav-items{display:none}
+  header{padding:48px 18px 40px}.hdr-hl{font-size:48px}
+  .section{padding:56px 18px}
+  .type-blocks{grid-template-columns:1fr}
+  .fx-body{grid-template-columns:1fr}
+  .fx-var-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="nav-logo"><span class="nav-c">☽</span> Crescent One DS</a>
+  <ul class="nav-items">
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#type">Type</a></li>
+    <li><a href="#components">Components</a></li>
+    <li><a href="#fx">FX Cookbook</a></li>
+  </ul>
+  <div class="nav-sep"></div>
+  <div class="nav-ext">
+    <a href="Case Study.html" target="_blank" class="ghost">Case Study</a>
+    <a href="Crescent One Fancy.html" target="_blank" class="primary">Live App →</a>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="hdr-inner">
+    <span class="hdr-tag">Crescent One · Design System v1.0</span>
+    <h1 class="hdr-hl">Design System<br>&amp; FX Cookbook</h1>
+    <p class="hdr-sub">Visual language, token reference, component library, and animated effects guide for the Crescent One Islamic digital banking concept.</p>
+    <div class="hdr-links">
+      <a href="#fx" class="hdr-btn prim">Jump to FX Cookbook</a>
+      <a href="#colors" class="hdr-btn ghost">Color tokens</a>
+      <a href="#components" class="hdr-btn ghost">Components</a>
+    </div>
+  </div>
+</header>
+
+<!-- Colors ─────────────────────────── -->
+<div class="section" id="colors">
+  <span class="sec-tag">Design tokens</span>
+  <h2 class="sec-hl">Colour palette</h2>
+  <p class="sec-sub">Two primary scales — Islamic teal and ceremonial gold — with warm sand neutrals. All values available as CSS custom properties.</p>
+  <div class="token-groups">
+    <div class="token-group">
+      <h3>Brand teal</h3>
+      <div class="swatch-row">
+        <div class="sw"><div class="sw-chip" style="background:#052420;width:72px;"><span class="sw-hex light">#052420</span></div><div class="sw-name">Teal 950</div><div class="sw-var">--teal-950</div></div>
+        <div class="sw"><div class="sw-chip" style="background:#06302B;width:72px;"><span class="sw-hex light">#06302B</span></div><div class="sw-name">Teal 900</div><div class="sw-var">--teal-900</div></div>
+        <div class="sw"><div class="sw-chip" style="background:#0A463E;width:72px;"><span class="sw-hex light">#0A463E</span></div><div class="sw-name">Teal 800</div><div class="sw-var">--teal-800</div></div>
+        <div class="sw"><div class="sw-chip" style="background:#0E5A4F;width:72px;"><span class="sw-hex light">#0E5A4F</span></div><div class="sw-name">Teal 700</div><div class="sw-var">--teal-700</div></div>
+        <div class="sw"><div class="sw-chip" style="background:#11725F;width:72px;"><span class="sw-hex light">#11725F</span></div><div class="sw-name">Teal 600</div><div class="sw-var">--teal-600</div></div>
+        <div class="sw"><div class="sw-chip" style="background:#178E78;width:72px;"><span class="sw-hex light">#178E78</span></div><div class="sw-name">Teal 500</div><div class="sw-var">--teal-500</div></div>
+        <div class="sw"><div class="sw-chip" style="background:#2BB89D;width:72px;"><span class="sw-hex light">#2BB89D</span></div><div class="sw-name">Teal 400</div><div class="sw-var">--teal-400</div></div>
+        <div class="sw"><div class="sw-chip" style="background:#6FD6BE;width:72px;"><span class="sw-hex">#6FD6BE</span></div><div class="sw-name">Teal 300</div><div class="sw-var">--teal-300</div></div>
+        <div class="sw"><div class="sw-chip" style="background:#A9E7D8;width:72px;border:1px solid rgba(0,0,0,.06)"><span class="sw-hex">#A9E7D8</span></div><div class="sw-name">Teal 200</div><div class="sw-var">--teal-200</div></div>
+        <div class="sw"><div class="sw-chip" style="background:#D7F3EC;width:72px;border:1px solid rgba(0,0,0,.06)"><span class="sw-hex">#D7F3EC</span></div><div class="sw-name">Teal 100</div><div class="sw-var">--teal-100</div></div>
+      </div>
+    </div>
+    <div class="token-group">
+      <h3>Ceremonial gold</h3>
+      <div class="swatch-row">
+        <div class="sw"><div class="sw-chip" style="background:#9C7A24;width:88px;"><span class="sw-hex light">#9C7A24</span></div><div class="sw-name">Gold 700</div><div class="sw-var">--gold-700</div></div>
+        <div class="sw"><div class="sw-chip" style="background:#BF9636;width:88px;"><span class="sw-hex light">#BF9636</span></div><div class="sw-name">Gold 600</div><div class="sw-var">--gold-600</div></div>
+        <div class="sw"><div class="sw-chip" style="background:#D6B45A;width:88px;"><span class="sw-hex light">#D6B45A</span></div><div class="sw-name">Gold 500</div><div class="sw-var">--gold-500</div></div>
+        <div class="sw"><div class="sw-chip" style="background:#E4C879;width:88px;"><span class="sw-hex">#E4C879</span></div><div class="sw-name">Gold 400</div><div class="sw-var">--gold-400</div></div>
+        <div class="sw"><div class="sw-chip" style="background:#EFDCA6;width:88px;border:1px solid rgba(0,0,0,.06)"><span class="sw-hex">#EFDCA6</span></div><div class="sw-name">Gold 300</div><div class="sw-var">--gold-300</div></div>
+      </div>
+    </div>
+    <div class="token-group">
+      <h3>Supporting &amp; semantic</h3>
+      <div class="swatch-row">
+        <div class="sw"><div class="sw-chip" style="background:#F4F1EA;width:80px;border:1px solid rgba(0,0,0,.08)"><span class="sw-hex">#F4F1EA</span></div><div class="sw-name">Sand bg</div><div class="sw-var">--bg</div></div>
+        <div class="sw"><div class="sw-chip" style="background:#142420;width:80px;"><span class="sw-hex light">#142420</span></div><div class="sw-name">Ink</div><div class="sw-var">--ink</div></div>
+        <div class="sw"><div class="sw-chip" style="background:#C75C5C;width:80px;"><span class="sw-hex light">#C75C5C</span></div><div class="sw-name">Rose</div><div class="sw-var">--rose</div></div>
+        <div class="sw"><div class="sw-chip" style="background:#3E8FC4;width:80px;"><span class="sw-hex light">#3E8FC4</span></div><div class="sw-name">Sky</div><div class="sw-var">--sky</div></div>
+        <div class="sw"><div class="sw-chip" style="background:#6E5AA6;width:80px;"><span class="sw-hex light">#6E5AA6</span></div><div class="sw-name">Plum</div><div class="sw-var">--plum</div></div>
+        <div class="sw"><div class="sw-chip" style="background:#1C8F6B;width:80px;"><span class="sw-hex light">#1C8F6B</span></div><div class="sw-name">Positive</div><div class="sw-var">--pos</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sec-sep"></div>
+
+<!-- Typography ─────────────────────────── -->
+<div class="section" id="type">
+  <span class="sec-tag">Typography</span>
+  <h2 class="sec-hl">Three typefaces,<br>one voice.</h2>
+  <p class="sec-sub">Cormorant for numerics and display headlines — it communicates wealth without shouting. Plus Jakarta Sans for all UI chrome. Amiri for Arabic script only.</p>
+  <div class="type-blocks">
+    <div class="type-block">
+      <div class="type-block-meta">Cormorant — Display &amp; numbers</div>
+      <div style="font-family:'Cormorant',serif;font-size:52px;font-weight:600;line-height:1;letter-spacing:-.01em;">RM 28,450.75</div>
+      <div style="font-family:'Cormorant',serif;font-size:30px;font-weight:600;color:var(--ink2);margin-top:6px;">Banking for Believers</div>
+      <div style="font-family:'Cormorant',serif;font-size:20px;font-style:italic;color:var(--ink3);margin-top:4px;">Profit-sharing at 70:30 (you : bank)</div>
+      <p style="font-size:13px;color:var(--ink3);margin-top:14px;line-height:1.5;">Use for: large balances, portfolio values, section headers on hero backgrounds, Zakat amounts, and large display quotes.</p>
+    </div>
+    <div class="type-block">
+      <div class="type-block-meta">Plus Jakarta Sans — UI chrome</div>
+      <div style="font-size:28px;font-weight:800;letter-spacing:-.02em;">Everyday Banking</div>
+      <div style="font-size:18px;font-weight:700;margin-top:5px;">Zero fees. Zero riba.</div>
+      <div style="font-size:15px;font-weight:500;color:var(--ink2);margin-top:5px;line-height:1.55;">Profit earned from real Mudarabah investments — not simulated interest rates. Returns vary and are not guaranteed.</div>
+      <div style="font-size:13px;color:var(--ink3);margin-top:5px;">Caption · 600 weight · All-caps labels</div>
+      <p style="font-size:13px;color:var(--ink3);margin-top:14px;line-height:1.5;">Use for: everything else — headers, labels, body, buttons, chips, tags.</p>
+    </div>
+    <div class="type-block" style="grid-column:1/-1">
+      <div class="type-block-meta">Amiri — Arabic script only</div>
+      <div style="font-family:'Amiri',serif;font-size:36px;color:var(--gold-d);direction:rtl;text-align:right;line-height:1.4;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+      <p style="font-size:13px;color:var(--ink3);margin-top:10px;line-height:1.5;">Use for: Arabic Quranic verse, Basmallah, and surah references only. Never use for Arabic translations of UI labels — use Plus Jakarta Sans.</p>
+    </div>
+  </div>
+  <!-- Type scale -->
+  <h3 style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:36px 0 16px;">UI type scale</h3>
+  <div class="type-scale">
+    <div class="ts-row"><span class="ts-label">display</span><span class="ts-sample" style="font-size:42px;font-weight:600;font-family:'Cormorant',serif;line-height:1;">RM 28,450</span></div>
+    <div class="ts-row"><span class="ts-label">h1 · 28/800</span><span class="ts-sample" style="font-size:28px;font-weight:800;letter-spacing:-.02em;">Home</span></div>
+    <div class="ts-row"><span class="ts-label">h2 · 22/700</span><span class="ts-sample" style="font-size:22px;font-weight:700;">Goals &amp; Pots</span></div>
+    <div class="ts-row"><span class="ts-label">h3 · 18/700</span><span class="ts-sample" style="font-size:18px;font-weight:700;">Recent activity</span></div>
+    <div class="ts-row"><span class="ts-label">body · 15/500</span><span class="ts-sample" style="font-size:15px;font-weight:500;color:var(--ink2);">Profit-sharing at 70:30 (you : bank) — no riba</span></div>
+    <div class="ts-row"><span class="ts-label">small · 13/600</span><span class="ts-sample" style="font-size:13px;font-weight:600;color:var(--ink3);">Balance · Crescent One · •• 4291</span></div>
+    <div class="ts-row"><span class="ts-label">label · 11/700</span><span class="ts-sample" style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);">Zakatable assets</span></div>
+  </div>
+</div>
+<div class="sec-sep"></div>
+
+<!-- Components ─────────────────────────── -->
+<div class="section" id="components">
+  <span class="sec-tag">Components</span>
+  <h2 class="sec-hl">Core components</h2>
+  <p class="sec-sub">Designed for a warm sand canvas. All share the same font, 8px base grid, and consistent border-radius of 16px for containers.</p>
+  <div class="comp-grid">
+    <div class="comp-card"><h4>Buttons</h4><div class="comp-demo"><button class="btn btn-prim">Pay now</button><button class="btn btn-gold">Pay Zakat</button><button class="btn btn-ghost">Cancel</button></div></div>
+    <div class="comp-card"><h4>Chips</h4><div class="comp-demo"><button class="chip active">RM 100</button><button class="chip">RM 200</button><button class="chip">RM 500</button><button class="chip">Custom</button></div></div>
+    <div class="comp-card"><h4>Tags</h4><div class="comp-demo"><span class="tag-halal">Halal</span><span class="tag-gold-sm">No riba</span><span class="tag-halal">AAOIFI</span><span class="tag-gold-sm">Mudarabah</span></div></div>
+    <div class="comp-card"><h4>Progress bar</h4><div class="comp-demo" style="flex-direction:column;align-items:stretch;gap:8px;"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;"><span>Haul progress</span><span>78%</span></div><div class="prog-bar"><div class="prog-fill" style="width:78%"></div></div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;"><span>Hajj Fund</span><span>42%</span></div><div class="prog-bar"><div class="prog-fill" style="width:42%"></div></div></div></div>
+    <div class="comp-card"><h4>Toggles</h4><div class="comp-demo"><div><div style="font-size:13px;font-weight:600;margin-bottom:8px;">Auto-save monthly</div><div style="display:flex;gap:10px;align-items:center;"><div class="toggle-wrap" style="background:var(--teal);"><div class="toggle-thumb" style="transform:translateX(18px)"></div></div><span style="font-size:13px;color:var(--ink3);">On</span></div></div><div style="margin-top:12px;"><div style="font-size:13px;font-weight:600;margin-bottom:8px;">Make it monthly</div><div style="display:flex;gap:10px;align-items:center;"><div class="toggle-wrap" style="background:rgba(20,36,32,.14);"><div class="toggle-thumb"></div></div><span style="font-size:13px;color:var(--ink3);">Off</span></div></div></div></div>
+    <div class="comp-card"><h4>Hero gradient</h4><div class="comp-demo"><div style="width:100%;height:80px;border-radius:12px;background:linear-gradient(150deg,#0E5A4F,#0A463E 55%,#06302B);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:10px 14px;"><svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.1;" viewBox="0 0 100 50"><defs><pattern id="hgp" width="20" height="20" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width=".5"><rect x="3" y="3" width="14" height="14"/><rect x="3" y="3" width="14" height="14" transform="rotate(45 10 10)"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#hgp)"/></svg><span style="position:relative;font-family:'Cormorant',serif;font-size:20px;font-weight:600;color:#fff;"><span style="font-size:11px;opacity:.6;">RM </span>28,450</span></div></div></div>
+  </div>
+</div>
+<div class="sec-sep"></div>
+
+<!-- FX Cookbook ─────────────────────────── -->
+<div class="section" id="fx">
+  <span class="sec-tag">Motion &amp; interaction</span>
+  <h2 class="sec-hl">FX Cookbook</h2>
+  <p class="sec-sub">Six animated effects. All gated behind <code>.fx-on</code> class on the root. Each individually toggleable via Tweaks. Respects <code>prefers-reduced-motion</code>.</p>
+
+  <div class="fx-entries">
+
+    <!-- 1. Shimmer text -->
+    <details class="fx-entry">
+      <summary><span style="font-size:22px;">✨</span><span class="fx-entry-n">Shimmer text</span><span class="fx-entry-tag fx-tag-css">CSS only</span><svg class="fx-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="fx-body">
+        <div class="fx-demo-box"><span class="d-shim">RM 28,450</span></div>
+        <div class="fx-info">
+          <h4>What it does</h4><p>A slow metallic highlight passes over balance figures and hero amounts. Used exclusively on Cormorant serif numerals to reinforce the luxury banking feel.</p>
+          <h4>When to use</h4><p>Hero balance on the Home screen, portfolio total on Grow, and Zakat amount on the Give screen. Never on UI labels or body text — only on financial figures.</p>
+          <h4>How it works</h4>
+          <pre>background: linear-gradient(110deg, #fff 35%, #E4C879 50%, #fff 65%);
+background-size: 240% 100%;
+-webkit-background-clip: text;
+background-clip: text;
+-webkit-text-fill-color: transparent;
+animation: shimmer 4.2s linear infinite;
+
+@keyframes shimmer {
+  from { background-position: 130% 0; }
+  to   { background-position: -130% 0; }
+}</pre>
+          <h4>Gate class</h4><p><code>.fx-on:not(.fxno-glow) .fx-shimmer-text</code></p>
+        </div>
+      </div>
+    </details>
+
+    <!-- 2. Gold dust -->
+    <details class="fx-entry">
+      <summary><span style="font-size:22px;">✦</span><span class="fx-entry-n">Gold dust particles</span><span class="fx-entry-tag fx-tag-canvas">Canvas</span><svg class="fx-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="fx-body">
+        <div class="fx-demo-box"><canvas class="d-dust" id="dsCv"></canvas></div>
+        <div class="fx-info">
+          <h4>What it does</h4><p>An ambient mode floats 20–40 tiny particles upward in hero sections. A burst mode fires 60+ particles outward on a success screen — the Islamic equivalent of confetti.</p>
+          <h4>Modes</h4><p><code>burst={false}</code> — ambient float. <code>burst={true}</code> — one-shot radial explosion. Colours: <code>#E4C879</code>, <code>#EFDCA6</code>, <code>rgba(255,255,255,0.6)</code>.</p>
+          <h4>Key variables</h4><p><code>fx.amp</code> controls particle count scale. <code>fx.dur</code> controls speed (inverted). Canvas uses <code>ResizeObserver</code> for responsive sizing and <code>requestAnimationFrame</code> for the animation loop.</p>
+          <h4>Gate class</h4><p><code>window.__FX.on &amp;&amp; fx.dust !== false</code> — checked in <code>GoldDust</code> React component before rendering the canvas.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- 3. Glow pulse -->
+    <details class="fx-entry">
+      <summary><span style="font-size:22px;">💫</span><span class="fx-entry-n">Glow pulse</span><span class="fx-entry-tag fx-tag-css">CSS only</span><svg class="fx-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="fx-body">
+        <div class="fx-demo-box"><button class="d-glow">Pay Zakat</button></div>
+        <div class="fx-info">
+          <h4>What it does</h4><p>The primary FAB (center tab bar button) breathes between a standard teal box-shadow and a warmer gold-tinted glow. Makes the most important action unmissable without aggression.</p>
+          <h4>When to use</h4><p>Only on the FAB. Never on secondary buttons — overuse destroys the hierarchy signal the effect creates.</p>
+          <h4>How it works</h4>
+          <pre>@keyframes fxGlowPulse {
+  0%, 100% { box-shadow: 0 8px 18px rgba(14,90,79,0.4); }
+  50%       { box-shadow: 0 6px 24px rgba(214,180,90,0.55),
+                          0 0 0 5px rgba(214,180,90,0.12); }
+}
+/* Applied via: */
+.fx-on[data-fx="full"]:not(.fxno-glow) .fab {
+  animation: fxGlowPulse calc(2.8s * var(--fxd, 1)) ease-in-out infinite;
+}</pre>
+          <h4>Notes</h4><p>Only fires in <code>data-fx="full"</code> mode. In Subtle mode the glow is static (no animation). Gated by <code>.fxno-glow</code> opt-out.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- 4. 3D card tilt -->
+    <details class="fx-entry">
+      <summary><span style="font-size:22px;">🃏</span><span class="fx-entry-n">3D card tilt + glare</span><span class="fx-entry-tag fx-tag-dom">JS + CSS</span><svg class="fx-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="fx-body">
+        <div class="fx-demo-box"><div class="d-tilt"></div></div>
+        <div class="fx-info">
+          <h4>What it does</h4><p>Bank cards tilt in perspective based on pointer position and display a radial glare highlight that follows the cursor. Adds physicality to an otherwise flat digital card.</p>
+          <h4>Touch behaviour</h4><p>Only fires on pointer type <code>mouse</code>. Touch events are ignored — tilt never interferes with scrolling or swiping on mobile.</p>
+          <h4>How it works</h4>
+          <pre>// In TiltBox component (onPointerMove):
+const px = (e.clientX - rect.left) / rect.width;
+const py = (e.clientY - rect.top) / rect.height;
+el.style.transform =
+  `rotateX(${(0.5-py)*max}deg) rotateY(${(px-0.5)*max}deg)`;
+// Glare uses CSS custom props:
+el.style.setProperty('--gx', px*100 + '%');
+el.style.setProperty('--gy', py*100 + '%');</pre>
+          <pre>/* Glare overlay div */
+.fx-tilt-glare {
+  background: radial-gradient(
+    420px 260px at var(--gx,50%) var(--gy,40%),
+    rgba(255,255,255,.22), transparent 62%
+  );
+}</pre>
+          <h4>Gate</h4><p><code>window.__FX.tilt !== false</code> — <code>TiltBox</code> falls back to a plain wrapper div when off.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- 5. Count-up -->
+    <details class="fx-entry">
+      <summary><span style="font-size:22px;">🔢</span><span class="fx-entry-n">Count-up numbers</span><span class="fx-entry-tag fx-tag-dom">JS hook</span><svg class="fx-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="fx-body">
+        <div class="fx-demo-box"><span class="d-cu" id="cuDm">0</span></div>
+        <div class="fx-info">
+          <h4>What it does</h4><p>Balance figures and portfolio values animate from their previously shown value to the current target when a screen mounts. Reinforces the financial growth narrative at every view.</p>
+          <h4>When to use</h4><p>Home balance, Grow savings total, Grow portfolio total, Zakat due amount. Use on the <code>&lt;Money&gt;</code> / <code>&lt;FancyMoney&gt;</code> component — which wraps <code>useCountUp</code> automatically.</p>
+          <h4>How it works</h4>
+          <pre>function useCountUp(target, { dur = 900 } = {}) {
+  const fx = window.__FX || {};
+  const on = fx.on && fx.count !== false;
+  const [v, setV] = React.useState(on ? 0 : target);
+  React.useEffect(() => {
+    if (!on) return;
+    const t0 = performance.now();
+    const ease = t => 1 - Math.pow(1-t, 3); // ease-out cubic
+    const step = now => {
+      const p = Math.min(1, (now - t0) / dur);
+      setV(from + (target - from) * ease(p));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, [target]);
+  return v;
+}</pre>
+          <h4>Notes</h4><p>Duration scales with <code>fx.dur</code> (Speed tweak). The start value is the <em>previously shown</em> value (stored in a ref), not always 0 — counts between two values when balance updates.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- 6. Touch ripple -->
+    <details class="fx-entry">
+      <summary><span style="font-size:22px;">💧</span><span class="fx-entry-n">Touch ripple</span><span class="fx-entry-tag fx-tag-dom">JS + CSS</span><svg class="fx-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="fx-body">
+        <div class="fx-demo-box"><button class="d-rip">Confirm</button></div>
+        <div class="fx-info">
+          <h4>What it does</h4><p>A radial gradient circle expands and fades from the exact touch point on every button and tappable row. Provides kinesthetic feedback beyond what native iOS tap highlighting offers.</p>
+          <h4>Colour variants</h4><p><code>.fx-ripple</code> — standard teal ripple. <code>.fx-ripple-light</code> — white ripple for elements on dark/teal backgrounds (hero, FAB). Applied automatically based on the target element's class.</p>
+          <h4>How it works</h4>
+          <pre>// In App's useEffect (runs once on mount):
+rootEl.addEventListener('pointerdown', (e) => {
+  const tgt = e.target.closest('button, .row');
+  if (!tgt) return;
+  const r = tgt.getBoundingClientRect();
+  const d = Math.max(tgt.offsetWidth, tgt.offsetHeight) * 2.2;
+  const span = document.createElement('span');
+  span.className = 'fx-ripple';
+  span.style.left = (e.clientX - r.left - d/2) + 'px';
+  span.style.top  = (e.clientY - r.top  - d/2) + 'px';
+  span.style.width = span.style.height = d + 'px';
+  tgt.appendChild(span);
+  span.addEventListener('animationend', () => span.remove());
+});</pre>
+          <pre>@keyframes fxRippleGrow {
+  to { transform: scale(1); opacity: 0; }
+}
+.fx-ripple {
+  position: absolute; border-radius: 999px;
+  pointer-events: none;
+  background: radial-gradient(circle,
+    rgba(23,142,120,.26) 0%, transparent 70%);
+  transform: scale(0);
+  animation: fxRippleGrow .55s ease-out forwards;
+}</pre>
+          <h4>Notes</h4><p>Phone-scale compensation: <code>scale = rect.width / el.offsetWidth</code> divides the CSS pixel offset by the scale factor when the phone is rendered inside a CSS <code>transform: scale()</code> container.</p>
+        </div>
+      </div>
+    </details>
+
+  </div>
+
+  <!-- FX Config reference -->
+  <div class="fx-config" style="margin-top:28px;">
+    <h3>FX configuration variables</h3>
+    <div class="fx-var-grid">
+      <div class="fx-var"><div class="fx-var-name">--fxd</div><div class="fx-var-desc">Duration multiplier. Default 1. Higher = slower animations. Set from <code>fxSpeed</code> tweak (60–150%).</div></div>
+      <div class="fx-var"><div class="fx-var-name">--fxamp</div><div class="fx-var-desc">Amplitude multiplier. Full = 1, Subtle = 0.55. Controls entrance offset distance and particle count scale.</div></div>
+      <div class="fx-var"><div class="fx-var-name">.fx-on</div><div class="fx-var-desc">Root class gating ALL effects. Absent when <code>fx === 'Off'</code>. Every effect selector is prefixed with <code>.fx-on</code>.</div></div>
+      <div class="fx-var"><div class="fx-var-name">window.__FX</div><div class="fx-var-desc">Runtime object: <code>&#123; on, full, amp, dur, glow, dust, tilt, count, ripple, patanim &#125;</code>. Set during App render before children mount.</div></div>
+      <div class="fx-var"><div class="fx-var-name">.fxno-glow</div><div class="fx-var-desc">Optional class opt-out for shimmer, glow, and sheen effects independently. Added when the Glow toggle is off in Tweaks.</div></div>
+      <div class="fx-var"><div class="fx-var-name">.fxno-patanim</div><div class="fx-var-desc">Stops the geometric background pattern drift animation when Pattern Motion toggle is off.</div></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="foot-l">Crescent One Design System · v1.0 · 2026</span>
+  <div class="foot-links">
+    <a href="Crescent One Fancy.html" target="_blank" class="foot-link">Live App</a>
+    <a href="Case Study.html" target="_blank" class="foot-link">Case Study</a>
+    <a href="Pitch Deck.html" target="_blank" class="foot-link">Pitch Deck</a>
+  </div>
+</footer>
+
+<script>
+// FX dust canvas
+(function(){
+  const cv=document.getElementById('dsCv');if(!cv)return;
+  const ctx=cv.getContext('2d');
+  function sz(){const r=cv.getBoundingClientRect();const d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0)}
+  setTimeout(sz,80);window.addEventListener('resize',sz);
+  const ps=Array.from({length:22},()=>({x:Math.random()*200,y:100+Math.random()*60,r:Math.random()*2.4+.7,vy:-(Math.random()*.55+.15),tw:Math.random()*Math.PI*2,tws:Math.random()*.038+.01,c:['#E4C879','#EFDCA6','rgba(255,255,255,.65)'][Math.floor(Math.random()*3)]}));
+  function tick(){const r=cv.getBoundingClientRect();const W=r.width||200,H=r.height||160;ctx.clearRect(0,0,W,H);ps.forEach(p=>{p.tw+=p.tws;p.y+=p.vy;p.x+=Math.sin(p.tw)*.32;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}ctx.globalAlpha=.2+.55*(0.5+.5*Math.sin(p.tw*1.8));ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;requestAnimationFrame(tick)}
+  tick();
+})();
+
+// Count-up demo (triggers when visible)
+const cuEl=document.getElementById('cuDm');
+if(cuEl){
+  const obs=new IntersectionObserver(es=>{
+    if(!es[0].isIntersecting)return;
+    const s=performance.now(),dur=1600,target=42680;
+    const ease=t=>1-Math.pow(1-t,3);
+    function step(n){const p=Math.min(1,(n-s)/dur);cuEl.textContent='RM '+Math.round(target*ease(p)).toLocaleString();if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+    obs.unobserve(cuEl);
+  },{threshold:.5});
+  obs.observe(cuEl);
+}
+</script>
+</body>
+</html>

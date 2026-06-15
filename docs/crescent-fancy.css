@@ -1,0 +1,213 @@
+/* ============================================================
+   Crescent One — FANCY layer
+   All rules are gated behind .fx-on (+ .fxno-* opt-outs) set by
+   the app root, so the base design is untouched when FX is Off.
+   --fxd  : duration multiplier (1 = normal, >1 = slower)
+   --fxamp: amplitude multiplier (Full = 1, Subtle = .55)
+   ============================================================ */
+
+/* ---- Keyframes ---- */
+@keyframes fxRise   { from { opacity: 0; transform: translateY(calc(18px * var(--fxamp, 1))); } }
+@keyframes fxPop    { from { opacity: 0; transform: scale(.72); } }
+@keyframes fxFade   { from { opacity: 0; } }
+@keyframes fxPush   { from { opacity: 0; transform: translateX(calc(60px * var(--fxamp, 1))) scale(.992); } }
+@keyframes fxPopBack{ from { opacity: 0; transform: translateX(calc(-46px * var(--fxamp, 1))); } }
+@keyframes fxTabSwitch { from { opacity: 0; transform: translateY(calc(16px * var(--fxamp, 1))) scale(.99); } }
+@keyframes fxSheen  { 0%, 55% { transform: translateX(-180%) skewX(-18deg); }
+                      100%    { transform: translateX(300%) skewX(-18deg); } }
+@keyframes fxTextSheen { from { background-position: 130% 0; } to { background-position: -130% 0; } }
+@keyframes fxGlowPulse {
+  0%, 100% { box-shadow: 0 8px 18px rgba(14,90,79,0.4); }
+  50%      { box-shadow: 0 6px 24px rgba(214,180,90,0.55), 0 0 0 5px rgba(214,180,90,0.12); }
+}
+@keyframes fxDrift  { to { transform: translate(var(--tile, 64px), var(--tile, 64px)); } }
+@keyframes fxRippleGrow { to { transform: scale(1); opacity: 0; } }
+@keyframes fxDraw   { to { stroke-dashoffset: 0; } }
+@keyframes fxSheetIn { from { transform: translateY(60%); } }
+@keyframes fxAura   { from { transform: scale(1) rotate(0deg); } to { transform: scale(1.12) rotate(7deg); } }
+
+/* ---- Ambient aura behind the phone (outside the app) ---- */
+#stage-aura {
+  position: absolute; inset: -8%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  background:
+    radial-gradient(640px 520px at 28% 18%, rgba(23,142,120,0.22), transparent 62%),
+    radial-gradient(720px 620px at 76% 82%, rgba(214,180,90,0.16), transparent 60%);
+  filter: blur(42px);
+}
+body[data-fx="full"] #stage-aura { opacity: 1; animation: fxAura 16s ease-in-out infinite alternate; }
+body[data-fx="subtle"] #stage-aura { opacity: .55; }
+
+/* ---- Screen / nav transitions (replace the base screen-anim) ---- */
+.fx-on .screen-anim { animation: none; }
+.fx-on .fx-nav-push { animation: fxPush calc(.42s * var(--fxd, 1)) cubic-bezier(.22, 1, .36, 1); }
+.fx-on .fx-nav-pop  { animation: fxPopBack calc(.38s * var(--fxd, 1)) cubic-bezier(.22, 1, .36, 1); }
+.fx-on .fx-nav-tab  { animation: fxTabSwitch calc(.4s * var(--fxd, 1)) cubic-bezier(.22, 1, .36, 1); }
+
+/* ---- Staggered entrances ---- */
+.fx-on .fx-stag {
+  animation: fxRise calc(.5s * var(--fxd, 1)) cubic-bezier(.22, 1, .36, 1) backwards;
+  animation-delay: calc(var(--i, 0) * .07s * var(--fxd, 1));
+}
+/* generic list cascade for card rows everywhere */
+.fx-on .card > .row { animation: fxRise calc(.45s * var(--fxd, 1)) cubic-bezier(.22, 1, .36, 1) backwards; }
+.fx-on .card > .row:nth-child(2) { animation-delay: calc(.045s * var(--fxd, 1)); }
+.fx-on .card > .row:nth-child(3) { animation-delay: calc(.09s * var(--fxd, 1)); }
+.fx-on .card > .row:nth-child(4) { animation-delay: calc(.135s * var(--fxd, 1)); }
+.fx-on .card > .row:nth-child(5) { animation-delay: calc(.18s * var(--fxd, 1)); }
+.fx-on .card > .row:nth-child(6) { animation-delay: calc(.225s * var(--fxd, 1)); }
+.fx-on .card > .row:nth-child(7) { animation-delay: calc(.27s * var(--fxd, 1)); }
+.fx-on .card > .row:nth-child(8) { animation-delay: calc(.315s * var(--fxd, 1)); }
+.fx-on .card > .row:nth-child(n+9) { animation-delay: calc(.36s * var(--fxd, 1)); }
+
+/* ---- Touch ripple ---- */
+.fx-on button, .fx-on .row { position: relative; overflow: hidden; }
+.fx-ripple {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(circle, var(--ripple-c, rgba(23,142,120,0.26)) 0%, transparent 70%);
+  transform: scale(0);
+  animation: fxRippleGrow calc(.55s * var(--fxd, 1)) ease-out forwards;
+}
+.fx-ripple-light { --ripple-c: rgba(255,255,255,0.5); }
+[data-theme="dark"] .fx-ripple { --ripple-c: rgba(255,255,255,0.22); }
+[data-theme="dark"] .fx-ripple-light { --ripple-c: rgba(255,255,255,0.45); }
+
+/* ---- Springy press micro-interactions ---- */
+.fx-on .btn { transition: transform .18s cubic-bezier(.34,1.56,.64,1), opacity .15s ease, background .15s ease; }
+.fx-on .btn:active { transform: scale(.955); }
+.fx-on .icon-btn, .fx-on .chip { transition: transform .18s cubic-bezier(.34,1.56,.64,1), background .15s; }
+.fx-on .icon-btn:active, .fx-on .chip:active { transform: scale(.9); }
+.fx-on .fab { transition: transform .2s cubic-bezier(.34,1.56,.64,1); }
+.fx-on .fab:active { transform: scale(.88) rotate(-8deg); }
+.fx-on .keypad button { transition: transform .1s ease; }
+.fx-on .keypad button:active { transform: scale(.86); }
+.fx-on .row { transition: transform .15s ease; }
+.fx-on .row:active { transform: scale(.985); }
+
+/* hover/press lift for cards */
+.fx-on .fx-lift { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease; }
+.fx-on .fx-lift:active { transform: scale(.97); }
+@media (hover: hover) {
+  .fx-on .fx-lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-float); }
+}
+
+/* ---- Gold glow & shimmer ---- */
+.fx-on:not(.fxno-glow) .hero {
+  box-shadow: 0 18px 40px rgba(6,48,43,0.32),
+              0 10px 64px rgba(214,180,90, calc(0.24 * var(--fxamp, 1)));
+}
+.fx-on[data-fx="full"]:not(.fxno-glow) .fab {
+  animation: fxGlowPulse calc(2.8s * var(--fxd, 1)) ease-in-out infinite;
+}
+.fx-on:not(.fxno-glow) .btn-gold,
+.fx-on:not(.fxno-glow) .fx-gold-sheen { position: relative; overflow: hidden; }
+.fx-on:not(.fxno-glow) .btn-gold::after,
+.fx-on:not(.fxno-glow) .fx-gold-sheen::after {
+  content: "";
+  position: absolute; top: -25%; bottom: -25%; left: 0; width: 55%;
+  background: linear-gradient(100deg, rgba(255,255,255,0) 12%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 88%);
+  transform: translateX(-180%) skewX(-18deg);
+  animation: fxSheen calc(3.6s * var(--fxd, 1)) ease-in-out infinite;
+  pointer-events: none;
+}
+/* slow luxurious sweep across bank cards */
+.fx-on:not(.fxno-glow) .fx-sheen-layer {
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fx-on:not(.fxno-glow) .fx-sheen-layer::after {
+  content: "";
+  position: absolute; top: -30%; bottom: -30%; left: 0; width: 45%;
+  background: linear-gradient(100deg, rgba(255,255,255,0) 15%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 85%);
+  transform: translateX(-220%) skewX(-18deg);
+  animation: fxSheen calc(5.5s * var(--fxd, 1)) ease-in-out infinite;
+}
+/* metallic sheen running through big balances */
+.fx-on:not(.fxno-glow) .fx-shimmer-text {
+  background: linear-gradient(110deg, #FFFFFF 38%, var(--gold-300) 50%, #FFFFFF 62%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fxTextSheen calc(4.2s * var(--fxd, 1)) linear infinite;
+}
+
+/* ---- Living geometric pattern ---- */
+.fx-on:not(.fxno-patanim) .geo-pattern.fx-pat {
+  animation: fxDrift calc(56s * var(--fxd, 1)) linear infinite;
+}
+
+/* ---- Chart draw-on ---- */
+.fx-on .fx-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: fxDraw calc(1.1s * var(--fxd, 1)) .1s cubic-bezier(.45, 0, .2, 1) forwards;
+}
+.fx-on .fx-spark-fill { animation: fxFade calc(.8s * var(--fxd, 1)) calc(.55s * var(--fxd, 1)) ease backwards; }
+.fx-on .fx-spark-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fxPop calc(.32s * var(--fxd, 1)) calc(1s * var(--fxd, 1)) cubic-bezier(.34,1.56,.64,1) backwards;
+}
+
+/* ---- Pop-in helper (success check, etc.) ---- */
+.fx-on .fx-pop-in { animation: fxPop calc(.45s * var(--fxd, 1)) cubic-bezier(.34, 1.7, .5, 1) backwards; }
+.fx-on .fx-check-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: fxDraw calc(.55s * var(--fxd, 1)) calc(.2s * var(--fxd, 1)) cubic-bezier(.4, 0, .2, 1) forwards;
+}
+
+/* ---- Sheet: springy entrance ---- */
+.fx-on .sheet { animation: fxSheetIn calc(.55s * var(--fxd, 1)) cubic-bezier(.26, 1.25, .4, 1); }
+.fx-on .sheet-scrim { animation: fxFade calc(.3s * var(--fxd, 1)) ease; }
+
+/* ---- 3D tilt ---- */
+.fx-tilt-wrap { perspective: 900px; }
+.fx-tilt {
+  position: relative;
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.fx-tilt.fx-tilting { transition: transform .06s linear; }
+.fx-tilt-glare {
+  position: absolute; inset: 0;
+  border-radius: 22px;
+  pointer-events: none;
+  background: radial-gradient(420px 260px at var(--gx, 50%) var(--gy, 40%), rgba(255,255,255,0.22), transparent 62%);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.fx-tilting .fx-tilt-glare { opacity: 1; }
+
+/* ---- Tab bar indicator + icon pop ---- */
+.fx-tabdot { display: none; }
+.fx-on .fx-tabdot {
+  display: block;
+  width: 14px; height: 3px;
+  border-radius: 99px;
+  background: var(--teal-500);
+  transform: scaleX(0);
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+.fx-on .tab.active .fx-tabdot { transform: scaleX(1); }
+.fx-on .tab.active svg { animation: fxPop calc(.35s * var(--fxd, 1)) cubic-bezier(.34, 1.8, .5, 1); }
+
+/* ---- Respect reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .fx-on *, .fx-on *::before, .fx-on *::after {
+    animation-duration: .001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001s !important;
+  }
+  .fx-ripple { display: none; }
+  #stage-aura { animation: none; }
+}
