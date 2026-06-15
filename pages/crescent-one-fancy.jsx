@@ -1,6 +1,7 @@
 import React from 'react';
 import Head from 'next/head';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 
 const FancyCrescentApp = dynamic(() => import('@/components/crescent/fancy-app'), { ssr: false });
 
@@ -45,7 +46,27 @@ export default function CrescentOneFancyPage() {
           transform-origin:center center;
           transition:transform .15s;
         }
+        #page-nav{
+          position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:20;
+          display:flex;align-items:center;gap:8px;padding:6px;
+          border-radius:999px;
+          background:rgba(15,23,42,.38);
+          border:1px solid rgba(255,255,255,.14);
+          backdrop-filter:blur(8px);
+        }
+        .page-nav-link{
+          display:inline-flex;align-items:center;justify-content:center;
+          padding:7px 12px;border-radius:999px;
+          color:#dbe6f5;text-decoration:none;font:600 12px/1 'Plus Jakarta Sans',system-ui,sans-serif;
+          border:1px solid transparent;transition:all .2s ease;
+        }
+        .page-nav-link.active{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.2)}
+        .page-nav-link:not(.active):hover{background:rgba(255,255,255,.08);color:#f8fbff}
       `}</style>
+      <nav id="page-nav" aria-label="Page navigation">
+        <Link className="page-nav-link" href="/crescent-one">Crescent One</Link>
+        <Link className="page-nav-link active" href="/crescent-one-fancy">Crescent One Fancy</Link>
+      </nav>
       <div id="stage">
         <div id="stage-aura" />
         <div id="fit" ref={fitRef}>

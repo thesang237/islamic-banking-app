@@ -69,16 +69,20 @@ function FancyPhone({ children, statusColor, dark }) {
       boxShadow: '0 40px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08), inset 0 1px 0 rgba(255,255,255,0.12)',
     }}>
       {/* Dynamic island */}
-      <div style={{ position: 'absolute', top: 11, left: '50%', transform: 'translateX(-50%)', width: 126, height: 36, background: '#000', borderRadius: 18, zIndex: 100 }} />
+      <div style={{ position: 'absolute', top: 14, left: '50%', transform: 'translateX(-50%)', width: 126, height: 36, background: '#000', borderRadius: 18, zIndex: 100 }} />
       {/* Bezel */}
-      <div style={{ position: 'absolute', inset: 5, borderRadius: 47, overflow: 'hidden', background: 'var(--bg)', display: 'flex', flexDirection: 'column' }}>
-        <IOSStatusBar dark={statusColor === 'dark'} />
-        <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', inset: 5, borderRadius: 47, overflow: 'hidden', background: 'var(--bg)' }}>
+        {/* Content fills full bezel */}
+        <div style={{ position: 'absolute', inset: 0 }}>
           {children}
         </div>
-        {/* Home indicator */}
-        <div style={{ height: 34, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 8, background: 'var(--bg)' }}>
-          <div style={{ width: 134, height: 5, borderRadius: 99, background: dark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.18)' }} />
+        {/* Status bar overlay */}
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, zIndex: 50, pointerEvents: 'none' }}>
+          <IOSStatusBar dark={statusColor === 'dark'} />
+        </div>
+        {/* Home indicator overlay */}
+        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 34, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 8, zIndex: 50, pointerEvents: 'none' }}>
+          <div style={{ width: 134, height: 5, borderRadius: 99, background: 'rgba(0,0,0,0.2)' }} />
         </div>
       </div>
     </div>
@@ -328,10 +332,10 @@ export default function FancyCrescentApp() {
       >
         <FancyPhone statusColor={statusColor} dark={t.dark}>
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column' }}>
-            <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
+            <div className="screen" style={{ position: 'relative' }}>
               {/* Tab contents */}
               {!top && (
-                <div key={'tab-' + tab} className={fxOn ? 'screen fx-nav-' + dirRef.current : 'screen'}>
+                <div key={'tab-' + tab} className={fxOn ? 'fx-nav-' + dirRef.current : ''}>
                   {renderTab(tab)}
                 </div>
               )}
@@ -339,7 +343,7 @@ export default function FancyCrescentApp() {
               {top && (
                 <div
                   key={top.route + '-' + top.k}
-                  className={fxOn ? 'screen fx-nav-' + dirRef.current : 'screen'}
+                  className={fxOn ? 'fx-nav-' + dirRef.current : ''}
                   style={{ position: 'absolute', inset: 0, background: 'var(--bg)', overflow: 'hidden auto', zIndex: 10 }}
                 >
                   {renderRoute(top.route, top.params)}
