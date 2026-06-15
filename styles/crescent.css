@@ -84,7 +84,7 @@ body {
 /* ---- App canvas inside phone ---- */
 .app {
   height: 100%;
-  background: var(--bg);
+  background: transparent;
   color: var(--ink);
   position: relative;
   overflow: hidden;

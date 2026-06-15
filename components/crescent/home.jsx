@@ -78,6 +78,133 @@ function PotCard({ pot, onClick }) {
   );
 }
 
+function DraggableRow({ children }) {
+  const rowRef = React.useRef(null);
+  const dragRef = React.useRef({
+    active: false,
+    startX: 0,
+    scrollLeft: 0,
+    moved: false,
+    pointerId: null,
+    lastX: 0,
+    lastTime: 0,
+    velocity: 0,
+    rafId: 0,
+  });
+
+  React.useEffect(() => {
+    return () => {
+      if (dragRef.current.rafId) cancelAnimationFrame(dragRef.current.rafId);
+    };
+  }, []);
+
+  const stopMomentum = () => {
+    if (dragRef.current.rafId) cancelAnimationFrame(dragRef.current.rafId);
+    dragRef.current.rafId = 0;
+  };
+
+  const startMomentum = () => {
+    const el = rowRef.current;
+    if (!el) return;
+
+    stopMomentum();
+
+    let velocity = dragRef.current.velocity * 16;
+    if (Math.abs(velocity) < 0.5) return;
+
+    const step = () => {
+      velocity *= 0.94;
+      el.scrollLeft -= velocity;
+
+      if (Math.abs(velocity) < 0.5) {
+        dragRef.current.rafId = 0;
+        return;
+      }
+
+      dragRef.current.rafId = requestAnimationFrame(step);
+    };
+
+    dragRef.current.rafId = requestAnimationFrame(step);
+  };
+
+  const endDrag = () => {
+    dragRef.current.active = false;
+    dragRef.current.pointerId = null;
+    startMomentum();
+  };
+
+  return (
+    <div
+      ref={rowRef}
+      style={{
+        display: 'flex', gap: 12, overflowX: 'auto', padding: '0 16px',
+        scrollSnapType: 'x mandatory', scrollbarWidth: 'none',
+        scrollPaddingInline: '16px',
+        WebkitOverflowScrolling: 'touch', touchAction: 'pan-y', cursor: 'grab',
+        scrollBehavior: 'smooth',
+        userSelect: 'none', WebkitUserSelect: 'none',
+      }}
+      onPointerDown={(event) => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        const el = rowRef.current;
+        if (!el) return;
+        stopMomentum();
+        dragRef.current.active = true;
+        dragRef.current.moved = false;
+        dragRef.current.pointerId = event.pointerId;
+        dragRef.current.startX = event.clientX;
+        dragRef.current.scrollLeft = el.scrollLeft;
+        dragRef.current.lastX = event.clientX;
+        dragRef.current.lastTime = performance.now();
+        dragRef.current.velocity = 0;
+        el.setPointerCapture(event.pointerId);
+        el.style.cursor = 'grabbing';
+      }}
+      onPointerMove={(event) => {
+        const el = rowRef.current;
+        const drag = dragRef.current;
+        if (!el || !drag.active || drag.pointerId !== event.pointerId) return;
+        const deltaX = event.clientX - drag.startX;
+        if (Math.abs(deltaX) > 4) drag.moved = true;
+        el.scrollLeft = drag.scrollLeft - deltaX;
+
+        const now = performance.now();
+        const timeDelta = now - drag.lastTime;
+        if (timeDelta > 0) {
+          drag.velocity = (event.clientX - drag.lastX) / timeDelta;
+          drag.lastX = event.clientX;
+          drag.lastTime = now;
+        }
+      }}
+      onPointerUp={(event) => {
+        const el = rowRef.current;
+        if (el && dragRef.current.pointerId === event.pointerId) {
+          el.style.cursor = 'grab';
+        }
+        endDrag();
+      }}
+      onPointerCancel={() => {
+        const el = rowRef.current;
+        if (el) el.style.cursor = 'grab';
+        endDrag();
+      }}
+      onLostPointerCapture={() => {
+        const el = rowRef.current;
+        if (el) el.style.cursor = 'grab';
+        endDrag();
+      }}
+      onClickCapture={(event) => {
+        if (!dragRef.current.moved) return;
+        event.preventDefault();
+        event.stopPropagation();
+        dragRef.current.moved = false;
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
 export function HomeScreen({ nav }) {
   const [hidden, setHidden] = React.useState(false);
   const a = DATA.account;
@@ -137,9 +264,9 @@ export function HomeScreen({ nav }) {
         <h3>Goals & Pots</h3>
         <a onClick={() => nav.push('newpot')}>+ New goal</a>
       </div>
-      <div style={{ display: 'flex', gap: 12, overflowX: 'auto', padding: '0 20px 4px', scrollSnapType: 'x mandatory', scrollbarWidth: 'none' }}>
+      <DraggableRow>
         {DATA.pots.map(p => <PotCard key={p.id} pot={p} onClick={() => nav.push('pot', { id: p.id })} />)}
-      </div>
+      </DraggableRow>
 
       {/* Spend insight banner */}
       <div onClick={() => nav.push('insights')} style={{ margin: '20px 20px 0', display: 'flex', alignItems: 'center', gap: 13, padding: 15, borderRadius: 18, background: 'var(--surface)', boxShadow: 'var(--shadow-card)', cursor: 'pointer', border: '1px solid var(--line)' }}>

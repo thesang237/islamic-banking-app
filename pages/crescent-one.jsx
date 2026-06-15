@@ -43,7 +43,7 @@ export default function CrescentOnePage() {
         }
       `}</style>
       <div id="stage">
-        <div id="fit" ref={fitRef} style={{ background: 'red' }}>
+        <div id="fit" ref={fitRef} >
           <CrescentApp />
         </div>
       </div>
